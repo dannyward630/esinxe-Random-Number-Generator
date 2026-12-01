@@ -55,7 +55,7 @@ jobs:
               )
       - run: python -m twine check artifacts/*
         shell: bash
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: wheel-${{ matrix.os }}
           path: artifacts/*.whl
@@ -86,7 +86,7 @@ jobs:
           npm pack ./JavaScript --pack-destination artifacts
           cargo package --manifest-path Rust/Cargo.toml --locked --offline --target-dir "$RUNNER_TEMP/esinxe-crate"
           cp "$RUNNER_TEMP"/esinxe-crate/package/*.crate artifacts/
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: source-packages
           path: artifacts/
@@ -100,7 +100,7 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           path: release-assets
           merge-multiple: true
