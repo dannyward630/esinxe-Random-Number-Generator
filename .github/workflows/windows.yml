@@ -87,7 +87,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: dtolnay/rust-toolchain@1.120.0
+      - uses: dtolnay/rust-toolchain@1.70.0
       - run: cargo test --manifest-path Rust/Cargo.toml --locked --offline
 
   go-minimum:
