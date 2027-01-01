@@ -87,8 +87,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: dtolnay/rust-toolchain@1.120.0
-      - run: cargo test --manifest-path Rust/Cargo.toml --locked --offline
+      # Pin the action independently from the minimum supported Rust version.
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
+        with:
+          toolchain: '1.70.0'
+      - run: cargo +1.70.0 test --manifest-path Rust/Cargo.toml --locked --offline
 
   go-minimum:
     name: Go 1.22 consumer
